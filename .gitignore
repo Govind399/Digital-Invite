@@ -1,0 +1,47 @@
+﻿# Generated package/build output
+**/node_modules/
+**/dist/
+**/dist-ssr/
+**/.vite/
+**/coverage/
+
+# Local environment files (keep templates)
+**/.env
+**/.env.*
+!**/.env.example
+
+# Python
+**/__pycache__/
+*.py[cod]
+**/.venv/
+**/venv/
+
+# Logs and local tool output
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+*.local
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# Browser profiles and QA captures from the active frontend
+/frontend_new/*.png
+/frontend_new/screenshots/
+/frontend_new/.capital-*/
+/frontend_new/.compare-font*/
+/frontend_new/.curve-*/
+/frontend_new/.edge-*/
+/frontend_new/.final-wordmark-*/
+/frontend_new/.footer-compare/
+/frontend_new/.latest-*/
+/frontend_new/.metrics*/
+/frontend_new/.profile-*/
+/frontend_new/.refine-*/
+/frontend_new/.verified-*/
+/frontend_new/.viewport-*/
+/frontend_new/.wholepage-*/
+/frontend_new/.wordmark-*/
