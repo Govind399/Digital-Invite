@@ -37,6 +37,8 @@ jobs:
 
       - name: Build application
         working-directory: frontend_new
+        env:
+          VITE_BASE_PATH: /Digital-Invite/
         run: npm run build
 
       - name: Upload Pages artifact
