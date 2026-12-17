@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="72" viewBox="0 0 48 72" fill="none">
+ <defs>
+  <linearGradient id="petal" x1="8" y1="8" x2="39" y2="65" gradientUnits="userSpaceOnUse">
+   <stop stop-color="#fff4f1" stop-opacity=".9"/>
+   <stop offset=".48" stop-color="#e9bcc3" stop-opacity=".78"/>
+   <stop offset="1" stop-color="#c98798" stop-opacity=".45"/>
+  </linearGradient>
+  <linearGradient id="vein" x1="23" y1="12" x2="25" y2="62" gradientUnits="userSpaceOnUse">
+   <stop stop-color="#fffaf7" stop-opacity=".68"/><stop offset="1" stop-color="#986b78" stop-opacity=".28"/>
+  </linearGradient>
+ </defs>
+ <path d="M24 3C16 10 6 20 6 34c0 16 10 27 18 34 8-7 18-18 18-34C42 20 32 10 24 3Z" fill="url(#petal)" fill-opacity=".7" stroke="#c58f9a" stroke-opacity=".46" stroke-width="1.1"/>
+ <path d="M24 10c-3 13-4 31 0 51" stroke="url(#vein)" stroke-width="1.1" stroke-linecap="round"/>
+ <path d="M22 31c-4-4-7-7-11-9m11 21c-4-3-7-5-10-6m14-5c4-4 7-7 11-9m-11 22c4-3 7-5 10-6" stroke="#fffaf7" stroke-opacity=".45" stroke-width=".8" stroke-linecap="round"/>
+ <path d="M24 5c-3 7-6 13-6 22 0 12 3 24 6 35 4-11 7-23 7-35 0-9-3-15-7-22Z" fill="#fffaf7" fill-opacity=".12"/>
+</svg>
