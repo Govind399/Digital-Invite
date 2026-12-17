@@ -3,6 +3,8 @@ import { motion, useReducedMotion, type MotionProps } from 'framer-motion';
 import { CalendarDays, Clock3, MapPin, Phone, Flower2 } from 'lucide-react';
 import './App.css';
 
+const publicAsset = (path: string) => import.meta.env.BASE_URL + path;
+
 type EventKey = 'betrothal' | 'wedding';
 type EventDetails = { date: string; time: string; venue: string; query: string; start: string };
 
@@ -74,7 +76,7 @@ function FloatingPetal({ index }: { index: number }) {
   return (
     <img
       className={`floating-petal floating-petal--${index} is-ready`}
-      src="/images/watercolor-petal.svg"
+      src={publicAsset("images/watercolor-petal.svg")}
       alt=""
       aria-hidden="true"
       width="48"
@@ -185,14 +187,14 @@ export default function App() {
           <FloatingPetal index={index + 1} key={`petal-${index + 1}`} />
         ))}
         <div className="ambient-botanical" aria-hidden="true">
-          <img className="ambient-flower ambient-flower--opening" src="/images/watercolor-botanical-spray.webp" alt="" width="1536" height="1024" loading="eager" fetchPriority="high" decoding="async" />
+          <img className="ambient-flower ambient-flower--opening" src={publicAsset("images/watercolor-botanical-spray.webp")} alt="" width="1536" height="1024" loading="eager" fetchPriority="high" decoding="async" />
           <EucalyptusBranch className="ambient-eucalyptus ambient-eucalyptus--one" />
-          <img className="ambient-spray ambient-spray--one" src="/images/botanical-spray.svg" alt="" width="360" height="330" loading="eager" decoding="async" />
+          <img className="ambient-spray ambient-spray--one" src={publicAsset("images/botanical-spray.svg")} alt="" width="360" height="330" loading="eager" decoding="async" />
           <EucalyptusBranch className="ambient-eucalyptus ambient-eucalyptus--two" />
-          <img className="ambient-flower ambient-flower--middle" src="/images/watercolor-botanical-spray.webp" alt="" width="1536" height="1024" loading="eager" decoding="async" />
+          <img className="ambient-flower ambient-flower--middle" src={publicAsset("images/watercolor-botanical-spray.webp")} alt="" width="1536" height="1024" loading="eager" decoding="async" />
           <EucalyptusBranch className="ambient-eucalyptus ambient-eucalyptus--three" />
           <EucalyptusBranch className="ambient-eucalyptus ambient-eucalyptus--four" />
-          <img className="ambient-flower ambient-flower--closing" src="/images/watercolor-botanical-spray.webp" alt="" width="1536" height="1024" loading="eager" decoding="async" />
+          <img className="ambient-flower ambient-flower--closing" src={publicAsset("images/watercolor-botanical-spray.webp")} alt="" width="1536" height="1024" loading="eager" decoding="async" />
         </div>
       </div>
       <header className="hero">
@@ -203,7 +205,7 @@ export default function App() {
           transition={{ duration: reduceMotion ? 0 : 0.9, ease: 'easeOut' }}
         >
 
-          <img className="hero-wordmark" src="/images/anaida-antony-wordmark.png" alt="Anaida & Antony" width="1070" height="232" fetchPriority="high" decoding="async" />
+          <img className="hero-wordmark" src={publicAsset("images/anaida-antony-wordmark.png")} alt="Anaida & Antony" width="1070" height="232" fetchPriority="high" decoding="async" />
           <div className="botanical-divider" aria-hidden="true"><i /><span>❧</span><i /></div>
           <p className="tag">Two Hearts, One Promise</p>
           <p className="invitation">We joyfully invite you to witness the beginning of our forever.</p>
@@ -217,7 +219,7 @@ export default function App() {
       <main>
         <section className="scripture">
           <span className="scripture-cross" aria-hidden="true">✝</span>
-          <motion.img className="scripture-sprig" src="/images/scripture-sprig.svg" alt="" aria-hidden="true" width="180" height="90" loading="lazy" decoding="async" {...revealProps(Boolean(reduceMotion), 0.08)} />
+          <motion.img className="scripture-sprig" src={publicAsset("images/scripture-sprig.svg")} alt="" aria-hidden="true" width="180" height="90" loading="lazy" decoding="async" {...revealProps(Boolean(reduceMotion), 0.08)} />
           <motion.blockquote {...revealProps(Boolean(reduceMotion), 0.13)}>“He has made everything beautiful<br /> in its time.”</motion.blockquote>
           <motion.cite {...revealProps(Boolean(reduceMotion), 0.22)}>Ecclesiastes 3:11</motion.cite>
           <motion.span className="scripture-divider" aria-hidden="true" {...revealProps(Boolean(reduceMotion), 0.28)}><i /><b>✦</b><i /></motion.span>
@@ -271,7 +273,7 @@ export default function App() {
 
       <footer className="invitation-footer">
         <motion.span className="footer-flourish" aria-hidden="true" {...revealProps(Boolean(reduceMotion))}>❧ &nbsp; ❧</motion.span>
-        <motion.div className="footer-card" {...revealProps(Boolean(reduceMotion), 0.08)}>          <img className="footer-wordmark" src="/images/anaida-antony-wordmark.png" alt="Anaida & Antony" width="1070" height="232" loading="lazy" decoding="async" />
+        <motion.div className="footer-card" {...revealProps(Boolean(reduceMotion), 0.08)}>          <img className="footer-wordmark" src={publicAsset("images/anaida-antony-wordmark.png")} alt="Anaida & Antony" width="1070" height="232" loading="lazy" decoding="async" />
           <p>January 16 &amp; 26, 2027 · With love, always</p>
           <Flower2 aria-hidden="true" />
         </motion.div>
