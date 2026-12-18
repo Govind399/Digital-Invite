@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+ <g fill="none" stroke="#bda987" stroke-opacity=".035" stroke-width=".75" stroke-linecap="round">
+  <path d="M28 52l26-2m31 20 14-1m62-31 23 1m49 25 19-2m74 18 22-1m81-29 25 1m-415 84 18-2m59 17 24 1m48-12 13-1m67 21 25-2m69 5 16 1m54-18 21-1M39 224l22 1m56-14 18-1m56 20 27-2m55-15 18 1m60 18 23-2m79-13 20 1m-432 81 17-1m67 12 27 1m49-14 16-1m57 19 22-1m72-20 18 1m57 18 21-1m-422 69 19 1m60-15 17-1m65 18 22-2m60-12 18 1m66 20 26-1m63-14 18 1m-407 73 20-1m60 14 15 1m64-19 24-1m59 16 19 1m71-13 21-1m51 18 17 1"/>
+  <path d="M47 119q5-4 10 0m105 69q5-4 10 0m143-113q5-4 10 0m-78 215q5-4 10 0m-145 80q5-4 10 0m226 73q5-4 10 0" stroke-opacity=".022"/>
+ </g>
+ <g fill="#c8ae85" fill-opacity=".025">
+  <circle cx="68" cy="102" r="1.2"/><circle cx="143" cy="84" r=".9"/><circle cx="259" cy="48" r="1.1"/><circle cx="420" cy="108" r="1"/><circle cx="91" cy="178" r=".9"/><circle cx="224" cy="160" r="1.2"/><circle cx="371" cy="191" r=".9"/><circle cx="478" cy="228" r="1.1"/><circle cx="52" cy="284" r="1"/><circle cx="171" cy="261" r=".9"/><circle cx="303" cy="301" r="1.1"/><circle cx="439" cy="279" r=".9"/><circle cx="104" cy="367" r="1.1"/><circle cx="249" cy="399" r=".9"/><circle cx="352" cy="367" r="1.1"/><circle cx="467" cy="442" r=".9"/><circle cx="72" cy="469" r="1"/><circle cx="190" cy="450" r="1.1"/><circle cx="408" cy="487" r="1"/>
+ </g>
+</svg>

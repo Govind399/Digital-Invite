@@ -1,9 +1,10 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type CSSProperties } from 'react';
 import { motion, useReducedMotion, type MotionProps } from 'framer-motion';
 import { CalendarDays, Clock3, MapPin, Phone, Flower2 } from 'lucide-react';
 import './App.css';
 
 const publicAsset = (path: string) => import.meta.env.BASE_URL + path;
+const paperStyle = (file: string): CSSProperties => ({ '--paper-texture': `url("${publicAsset(`images/paper/${file}`)}")`, '--paper-grain': `url("${publicAsset('images/paper/fine-grain.svg')}")` } as CSSProperties);
 
 type EventKey = 'betrothal' | 'wedding';
 type EventDetails = { date: string; time: string; venue: string; query: string; start: string };
@@ -50,7 +51,7 @@ function revealProps(reduceMotion: boolean, delay = 0): MotionProps {
 
 function EucalyptusBranch({ className }: { className: string }) {
   return (
-    <svg className={className} viewBox="0 0 260 320" aria-hidden="true" focusable="false">
+    <svg className={className} viewBox="0 -8 260 320" aria-hidden="true" focusable="false">
       <g className="eucalyptus-stems">
         <path d="M14 305C66 255 94 195 132 144S202 68 254 18" />
         <path d="M55 255C40 229 33 210 32 187M91 208C66 185 54 166 51 142M130 151C111 126 104 103 107 80M172 105C157 82 154 62 161 39M211 70C211 48 222 31 240 19" />
@@ -132,7 +133,7 @@ function EventCard({ type, reduceMotion }: { type: EventKey; reduceMotion: boole
         <p className="event-date"><CalendarDays aria-hidden="true" /><span>{event.date}</span></p>
         <p className="event-time"><Clock3 aria-hidden="true" /><span>{event.time}</span></p>
         <p className="event-venue"><MapPin aria-hidden="true" /><span>{event.venue}</span></p>
-        <div className="actions">
+        <div className="actions event-actions">
           <a href={maps(event.query)} target="_blank" rel="noreferrer">Get directions</a>
           <a href={calendar(title, event.start, event.venue)} target="_blank" rel="noreferrer">Add to calendar</a>
         </div>
@@ -160,7 +161,7 @@ function SectionHeading({ eyebrow, title, description, reduceMotion }: {
       <motion.p className="eyebrow" variants={item}>{eyebrow}</motion.p>
       <motion.h2 variants={item}>{title}</motion.h2>
       <motion.p className="lead" variants={item}>{description}</motion.p>
-      <motion.span className="heading-ornament" aria-hidden="true" variants={item}><i /><b>✦</b><i /></motion.span>
+      <motion.span className="heading-ornament" aria-hidden="true" variants={item}><img src={publicAsset("images/ornaments/botanical-gold-divider.svg")} alt="" width="480" height="52" decoding="async" /></motion.span>
     </motion.header>
   );
 }
@@ -183,21 +184,15 @@ export default function App() {
         {Array.from({ length: 8 }, (_, index) => (
           <span className={`ambient-dust ambient-dust--${index + 1}`} key={`dust-${index + 1}`} />
         ))}
-        {Array.from({ length: 6 }, (_, index) => (
-          <FloatingPetal index={index + 1} key={`petal-${index + 1}`} />
-        ))}
-        <div className="ambient-botanical" aria-hidden="true">
-          <img className="ambient-flower ambient-flower--opening" src={publicAsset("images/watercolor-botanical-spray.webp")} alt="" width="1536" height="1024" loading="eager" fetchPriority="high" decoding="async" />
-          <EucalyptusBranch className="ambient-eucalyptus ambient-eucalyptus--one" />
-          <img className="ambient-spray ambient-spray--one" src={publicAsset("images/botanical-spray.svg")} alt="" width="360" height="330" loading="eager" decoding="async" />
-          <EucalyptusBranch className="ambient-eucalyptus ambient-eucalyptus--two" />
-          <img className="ambient-flower ambient-flower--middle" src={publicAsset("images/watercolor-botanical-spray.webp")} alt="" width="1536" height="1024" loading="eager" decoding="async" />
-          <EucalyptusBranch className="ambient-eucalyptus ambient-eucalyptus--three" />
-          <EucalyptusBranch className="ambient-eucalyptus ambient-eucalyptus--four" />
-          <img className="ambient-flower ambient-flower--closing" src={publicAsset("images/watercolor-botanical-spray.webp")} alt="" width="1536" height="1024" loading="eager" decoding="async" />
-        </div>
+
       </div>
-      <header className="hero">
+      <header className="hero" style={paperStyle('ivory-cotton.svg')}>
+        <div className="section-art section-art--hero" aria-hidden="true">
+          <img className="section-art__flower section-art__flower--hero" src={publicAsset("images/watercolor-botanical-spray.webp")} alt="" width="1536" height="1024" fetchPriority="high" decoding="async" />
+          <EucalyptusBranch className="section-art__branch section-art__branch--hero" />
+          <img className="section-art__corner section-art__corner--hero" src={publicAsset("images/ornaments/antique-gold-corner.svg")} alt="" width="260" height="210" decoding="async" />
+          <FloatingPetal index={1} />
+        </div>
         <motion.div
           className="hero-copy"
           initial={reduceMotion ? false : { opacity: 0, y: 20 }}
@@ -217,7 +212,14 @@ export default function App() {
       </header>
 
       <main>
-        <section className="scripture">
+        <section className="scripture" style={paperStyle('blush-cotton.svg')}>
+          <div className="section-art section-art--scripture" aria-hidden="true">
+            <img className="section-art__spray" src={publicAsset("images/botanical-spray.svg")} alt="" width="360" height="330" decoding="async" />
+            <img className="scripture-floral-corner" src={publicAsset("images/florals/rose-eucalyptus-spray.webp")} alt="" aria-hidden="true" width="700" height="1050" loading="lazy" decoding="async" />
+
+            <FloatingPetal index={2} />
+            <FloatingPetal index={2} />
+          </div>
           <span className="scripture-cross" aria-hidden="true">✝</span>
           <motion.img className="scripture-sprig" src={publicAsset("images/scripture-sprig.svg")} alt="" aria-hidden="true" width="180" height="90" loading="lazy" decoding="async" {...revealProps(Boolean(reduceMotion), 0.08)} />
           <motion.blockquote {...revealProps(Boolean(reduceMotion), 0.13)}>“He has made everything beautiful<br /> in its time.”</motion.blockquote>
@@ -225,43 +227,71 @@ export default function App() {
           <motion.span className="scripture-divider" aria-hidden="true" {...revealProps(Boolean(reduceMotion), 0.28)}><i /><b>✦</b><i /></motion.span>
         </section>
 
-        <section className="event-section betrothal-section">
+        <section className="event-section betrothal-section" style={paperStyle('champagne-fiber.svg')}>
+          <div className="section-art section-art--betrothal" aria-hidden="true">
+            <EucalyptusBranch className="section-art__branch section-art__branch--betrothal" />
+            <FloatingPetal index={3} />
+            <FloatingPetal index={3} />
+          </div>
           <SectionHeading
             eyebrow="A beautiful beginning"
             title="The Betrothal"
             description="Join us as we celebrate this beautiful beginning with the blessings of God and our families."
             reduceMotion={Boolean(reduceMotion)}
           />
+          <img className="mobile-floral mobile-floral--betrothal" src={publicAsset("images/florals/mobile-betrothal-blush.webp")} alt="" width="900" height="450" loading="lazy" decoding="async" />
           <EventCard type="betrothal" reduceMotion={Boolean(reduceMotion)} />
         </section>
 
-        <section className="event-section lunch-section">
+        <section className="event-section lunch-section" style={paperStyle('sage-fiber.svg')}>
+          <div className="section-art section-art--lunch" aria-hidden="true">
+            <img className="section-art__flower section-art__flower--lunch" src={publicAsset("images/watercolor-botanical-spray.webp")} alt="" width="1536" height="1024" decoding="async" />
+            <FloatingPetal index={4} />
+            <FloatingPetal index={4} />
+          </div>
           <SectionHeading
             eyebrow="And thereafter"
             title="Lunch Reception"
             description="We warmly invite you to join us for lunch following the betrothal."
             reduceMotion={Boolean(reduceMotion)}
           />
-          <motion.div className="lunch-panel" {...revealProps(Boolean(reduceMotion), 0.08)}>            <MapPin aria-hidden="true" />
-            <p>Lourdes Centenary Hall, East Fort, Thrissur.</p>
-            <div className="actions">
-              <a href={maps('Lourdes Centenary Hall, East Fort, Thrissur, Kerala, India')} target="_blank" rel="noreferrer">Get directions</a>
-              <a href={calendar('Lunch reminder following betrothal', '20270116/20270117', 'Lourdes Centenary Hall, East Fort, Thrissur')} target="_blank" rel="noreferrer">Add date reminder</a>
+          <img className="mobile-floral mobile-floral--lunch" src={publicAsset("images/florals/mobile-lunch-eucalyptus.webp")} alt="" width="640" height="960" loading="lazy" decoding="async" />
+          <motion.div className="event-card event-card--lunch" {...revealProps(Boolean(reduceMotion), 0.08)}>
+            <div className="event-info event-info--lunch">
+              <p className="event-venue"><MapPin aria-hidden="true" /><span>Lourdes Centenary Hall, East Fort, Thrissur.</span></p>
+              <div className="actions event-actions">
+                <a href={maps('Lourdes Centenary Hall, East Fort, Thrissur, Kerala, India')} target="_blank" rel="noreferrer">Get directions</a>
+                <a href={calendar('Lunch reminder following betrothal', '20270116/20270117', 'Lourdes Centenary Hall, East Fort, Thrissur')} target="_blank" rel="noreferrer">Add date reminder</a>
+              </div>
             </div>
           </motion.div>
         </section>
 
-        <section className="event-section wedding-section">
+        <section className="event-section wedding-section" style={paperStyle('blush-cotton.svg')}>
+          <div className="section-art section-art--wedding" aria-hidden="true">
+            <EucalyptusBranch className="section-art__branch section-art__branch--wedding" />
+            <FloatingPetal index={5} />
+            <FloatingPetal index={5} />
+          </div>
           <SectionHeading
             eyebrow="Our next chapter · Deo volente"
             title="The Wedding"
             description="The marriage will be solemnised at Infant Jesus Church, Kidangoor, Angamaly."
             reduceMotion={Boolean(reduceMotion)}
           />
+          <img className="wedding-floral-accent wedding-floral-accent--desktop" src={publicAsset("images/florals/rose-eucalyptus-spray.webp")} alt="" width="700" height="1050" loading="lazy" decoding="async" />
+          <img className="mobile-floral mobile-floral--wedding" src={publicAsset("images/florals/mobile-wedding-rose-arc.webp")} alt="" width="900" height="822" loading="lazy" decoding="async" />
           <EventCard type="wedding" reduceMotion={Boolean(reduceMotion)} />
         </section>
 
-        <section className="contact-section">
+        <section className="contact-section" style={paperStyle('ivory-cotton.svg')}>
+          <div className="section-art section-art--contact" aria-hidden="true">
+            <EucalyptusBranch className="section-art__branch section-art__branch--contact" />
+            <img className="section-art__olive" src={publicAsset("images/botanicals/olive-eucalyptus-sprig.svg")} alt="" width={260} height={360} decoding="async" />
+            <img className="contact-mobile-floral" src={publicAsset("images/florals/mobile-contact-floral-spray.webp")} alt="" width="540" height="810" loading="lazy" decoding="async" />
+            <FloatingPetal index={6} />
+            <FloatingPetal index={6} />
+          </div>
           <motion.div className="contact-copy" {...revealProps(Boolean(reduceMotion))}>
             <p className="eyebrow">Sharing the happiness</p>
             <h2>Allen</h2>
@@ -271,8 +301,9 @@ export default function App() {
         </section>
       </main>
 
-      <footer className="invitation-footer">
+      <footer className="invitation-footer" style={paperStyle('footer-ivory-fiber.svg')}>
         <motion.span className="footer-flourish" aria-hidden="true" {...revealProps(Boolean(reduceMotion))}>❧ &nbsp; ❧</motion.span>
+        <img className="footer-bouquet" src={publicAsset("images/florals/footer-rose-babys-breath.webp")} alt="" aria-hidden="true" width="1100" height="733" loading="lazy" decoding="async" />
         <motion.div className="footer-card" {...revealProps(Boolean(reduceMotion), 0.08)}>          <img className="footer-wordmark" src={publicAsset("images/anaida-antony-wordmark.png")} alt="Anaida & Antony" width="1070" height="232" loading="lazy" decoding="async" />
           <p>January 16 &amp; 26, 2027 · With love, always</p>
           <Flower2 aria-hidden="true" />
@@ -281,4 +312,3 @@ export default function App() {
     </>
   );
 }
-
