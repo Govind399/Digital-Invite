@@ -2,6 +2,7 @@ import { useEffect, useState, type CSSProperties } from 'react';
 import { motion, useReducedMotion, type MotionProps } from 'framer-motion';
 import { CalendarDays, Clock3, MapPin, Phone, Flower2 } from 'lucide-react';
 import './App.css';
+import WishesForm from './components/WishesForm';
 
 const publicAsset = (path: string) => import.meta.env.BASE_URL + path;
 const paperStyle = (file: string): CSSProperties => ({ '--paper-texture': `url("${publicAsset(`images/paper/${file}`)}")`, '--paper-grain': `url("${publicAsset('images/paper/fine-grain.svg')}")` } as CSSProperties);
@@ -300,6 +301,8 @@ export default function App() {
           <motion.a className="phone" href="tel:9388435915" {...revealProps(Boolean(reduceMotion), 0.12)}><Phone aria-hidden="true" />9388435915</motion.a>
         </section>
       </main>
+
+      <WishesForm />
 
       <footer className="invitation-footer" style={paperStyle('footer-ivory-fiber.svg')}>
         <motion.span className="footer-flourish" aria-hidden="true" {...revealProps(Boolean(reduceMotion))}>❧ &nbsp; ❧</motion.span>

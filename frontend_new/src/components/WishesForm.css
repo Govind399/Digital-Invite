@@ -1,0 +1,217 @@
+﻿.wishes-section {
+  position: relative;
+  isolation: isolate;
+  padding: clamp(64px, 7vw, 92px) clamp(20px, 5vw, 76px);
+  text-align: center;
+  background-color: #f7eef0;
+  background-image: var(--paper-texture), var(--paper-grain), linear-gradient(120deg, #f6eaed 0%, #fcf6f2 54%, #eff1eb 100%);
+  background-size: 512px 512px, 1024px 1024px, 100% 100%;
+  background-repeat: repeat, repeat, no-repeat;
+  background-blend-mode: multiply, soft-light, normal;
+  border-top: 1px solid #c6ae8255;
+}
+
+.wishes-inner {
+  width: min(100%, 660px);
+  margin: 0 auto;
+}
+
+.wishes-eyebrow {
+  margin: 0 0 12px;
+  color: var(--rose);
+  font: 500 .72rem/1.5 Manrope, sans-serif;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+}
+
+.wishes-inner h2 {
+  margin: 0 auto 14px;
+  color: var(--rose);
+  font: italic clamp(2.5rem, 5.4vw, 3.6rem)/1.04 var(--serif);
+  font-weight: 400;
+}
+
+.wishes-intro {
+  max-width: 560px;
+  margin: 0 auto;
+  color: var(--muted);
+  font: clamp(1.2rem, 2vw, 1.38rem)/1.48 var(--serif);
+}
+
+.wishes-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: min(190px, 60%);
+  margin: 20px auto 25px;
+  color: var(--sage);
+}
+
+.wishes-divider i {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+.wishes-divider span {
+  font: 1.2rem/1 var(--serif);
+}
+
+.wishes-form {
+  display: grid;
+  gap: 20px;
+  width: 100%;
+  margin: 0 auto;
+  text-align: left;
+}
+
+.wishes-field {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+
+.wishes-field label {
+  color: var(--rose);
+  font: 500 .9rem/1.4 Manrope, sans-serif;
+  letter-spacing: .025em;
+}
+
+.wishes-field input,
+.wishes-field textarea {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid #c8ae857a;
+  border-radius: 2px;
+  padding: 13px 15px;
+  color: #59464b;
+  background: #fffdfa;
+  font: 1.15rem/1.45 var(--serif);
+  box-shadow: inset 0 1px 4px #805a6408;
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+.wishes-field textarea {
+  min-height: 116px;
+  resize: vertical;
+}
+
+.wishes-field input:focus-visible,
+.wishes-field textarea:focus-visible {
+  border-color: var(--rose);
+  outline: 2px solid #c8ae8566;
+  outline-offset: 2px;
+}
+
+.wishes-field input:disabled,
+.wishes-field textarea:disabled {
+  opacity: .78;
+}
+
+.wishes-length {
+  justify-self: end;
+  color: var(--muted);
+  font: .75rem/1.4 Manrope, sans-serif;
+}
+
+.wishes-submit {
+  justify-self: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-width: 190px;
+  min-height: 48px;
+  margin-top: 2px;
+  padding: 11px 25px;
+  border: 1px solid var(--rose);
+  border-radius: 999px;
+  color: #fffaf7;
+  background: var(--rose);
+  font: 500 .9rem/1.25 Manrope, sans-serif;
+  cursor: pointer;
+  transition: color .2s ease, background-color .2s ease, border-color .2s ease;
+}
+
+.wishes-submit:hover:not(:disabled) {
+  border-color: #704b55;
+  background: #704b55;
+}
+
+.wishes-submit:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.wishes-submit:disabled {
+  cursor: not-allowed;
+  opacity: .68;
+}
+
+.wishes-status {
+  margin: 0;
+  color: var(--rose);
+  font: 1.08rem/1.5 var(--serif);
+  text-align: center;
+}
+
+.wishes-status--failure,
+.wishes-status--unconfirmed {
+  color: #76525a;
+}
+
+.wishes-status--success {
+  color: #657563;
+}
+
+.wishes-spinner {
+  width: 15px;
+  height: 15px;
+  border: 2px solid #fffaf777;
+  border-top-color: #fffaf7;
+  border-radius: 50%;
+  animation: wishes-spin .8s linear infinite;
+}
+
+.wishes-honeypot {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  clip-path: inset(50%) !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+@keyframes wishes-spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (max-width: 760px) {
+  .wishes-section {
+    padding: 62px 20px 68px;
+  }
+
+  .wishes-inner h2 {
+    font-size: clamp(2.35rem, 8.8vw, 3rem);
+  }
+
+  .wishes-form {
+    gap: 17px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wishes-field input,
+  .wishes-field textarea,
+  .wishes-submit {
+    transition: none;
+  }
+
+  .wishes-spinner {
+    animation: none;
+  }
+}
